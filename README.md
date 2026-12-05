@@ -122,6 +122,30 @@ sabe qué URL le corresponde a cada día — hay que sincronizar:
 Puedes volver a correr `npm run sync-photos` cada vez que subas o reemplaces
 fotos desde el dashboard.
 
+#### ⚠️ Tu store de Blob es "privado"
+
+Si al correr `npm run sync-photos` las URLs resultantes empiezan con
+`...private.blob.vercel-storage.com` (en vez de `public.blob...`), ese store
+se creó con acceso **privado** — las fotos van a dar `403` para cualquiera
+que abra la app, incluida la persona a quien le regalas el calendario.
+Vercel Blob no permite mezclar accesos dentro del mismo store, así que la
+solución es tener un store público:
+
+1. Crea un store **nuevo** en Vercel: Storage → Create Database → Blob
+   (elige acceso **Público** si te lo pregunta).
+2. Copia su token desde la pestaña `.env.local` de ESE store nuevo y
+   agrégalo a tu `.env.local` como `BLOB_PUBLIC_READ_WRITE_TOKEN` (además
+   del `BLOB_READ_WRITE_TOKEN` que ya tienes, del store privado).
+3. Corre:
+   ```bash
+   npm run migrate-photos
+   ```
+   Esto lee cada foto del store privado y la vuelve a subir al store
+   público, actualizando `imageUrl` en `src/data/days.json` con la URL
+   pública real. No necesitas volver a subir los archivos desde tu
+   computadora.
+4. Si tienes base de datos conectada, corre después `npm run seed`.
+
 ## Cómo funciona el bloqueo por día
 
 `src/lib/calendar.ts` calcula, en cada request y con la hora real del

@@ -1,16 +1,16 @@
 const HEARTS = [
-  { left: "4%", size: 18, duration: 14, delay: 0 },
-  { left: "12%", size: 24, duration: 18, delay: 2 },
-  { left: "20%", size: 14, duration: 12, delay: 4 },
-  { left: "28%", size: 20, duration: 16, delay: 1 },
-  { left: "36%", size: 16, duration: 20, delay: 6 },
-  { left: "44%", size: 26, duration: 13, delay: 3 },
-  { left: "52%", size: 18, duration: 17, delay: 5 },
-  { left: "60%", size: 22, duration: 15, delay: 8 },
-  { left: "68%", size: 14, duration: 19, delay: 2 },
-  { left: "76%", size: 24, duration: 14, delay: 7 },
-  { left: "84%", size: 16, duration: 21, delay: 1 },
-  { left: "92%", size: 20, duration: 16, delay: 9 },
+  { left: "4%", size: 36, duration: 14, delay: 0 },
+  { left: "12%", size: 48, duration: 18, delay: 2 },
+  { left: "20%", size: 28, duration: 12, delay: 4 },
+  { left: "28%", size: 40, duration: 16, delay: 1 },
+  { left: "36%", size: 32, duration: 20, delay: 6 },
+  { left: "44%", size: 52, duration: 13, delay: 3 },
+  { left: "52%", size: 36, duration: 17, delay: 5 },
+  { left: "60%", size: 44, duration: 15, delay: 8 },
+  { left: "68%", size: 28, duration: 19, delay: 2 },
+  { left: "76%", size: 48, duration: 14, delay: 7 },
+  { left: "84%", size: 32, duration: 21, delay: 1 },
+  { left: "92%", size: 40, duration: 16, delay: 9 },
 ];
 
 /** Fondo decorativo de corazones flotando. Puramente estático/CSS, sin estado. */
