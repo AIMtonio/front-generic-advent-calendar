@@ -30,19 +30,15 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
-.env*.local
-.env
+# env files (can opt-in for committing if needed)
+.env*
 
 # vercel
 .vercel
 
+# fotos locales pendientes de subir a Vercel Blob (ver scripts/upload-photos.mjs)
+/photos-to-upload
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# cache
-.cache
-.eslintcache
-.turbo
-.swc
