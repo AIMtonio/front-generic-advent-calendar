@@ -28,11 +28,16 @@ export default function SongPlayer({ song }: { song: SongRef }) {
 
 const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
 
+const SKIP_SECONDS = 10;
+
 function YoutubeAudioPlayer({ videoId }: { videoId: string }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   // Arranca en false (honesto): se pone en true solo cuando el reproductor
   // confirma, vía postMessage, que el autoplay realmente empezó a sonar.
   const [playing, setPlaying] = useState(false);
+  // El tiempo actual llega por el mismo canal de infoDelivery; se guarda en
+  // un ref (no state) porque se actualiza varias veces por segundo.
+  const currentTimeRef = useRef(0);
 
   useEffect(() => {
     function handleMessage(event: MessageEvent) {
@@ -43,18 +48,21 @@ function YoutubeAudioPlayer({ videoId }: { videoId: string }) {
       } catch {
         return;
       }
-      const info = (data as { event?: string; info?: { playerState?: number } })?.info;
-      if ((data as { event?: string })?.event === "infoDelivery" && info?.playerState !== undefined) {
-        setPlaying(info.playerState === 1);
-      }
+      const info = (data as {
+        event?: string;
+        info?: { playerState?: number; currentTime?: number };
+      })?.info;
+      if ((data as { event?: string })?.event !== "infoDelivery" || !info) return;
+      if (info.playerState !== undefined) setPlaying(info.playerState === 1);
+      if (info.currentTime !== undefined) currentTimeRef.current = info.currentTime;
     }
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
-  const sendCommand = (func: string) => {
+  const sendCommand = (func: string, args: unknown[] = []) => {
     iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args: [] }),
+      JSON.stringify({ event: "command", func, args }),
       YOUTUBE_ORIGIN
     );
   };
@@ -62,6 +70,10 @@ function YoutubeAudioPlayer({ videoId }: { videoId: string }) {
   const toggle = () => {
     sendCommand(playing ? "pauseVideo" : "playVideo");
     setPlaying((prev) => !prev);
+  };
+
+  const skipForward = () => {
+    sendCommand("seekTo", [currentTimeRef.current + SKIP_SECONDS, true]);
   };
 
   const handleIframeLoad = () => {
@@ -81,6 +93,15 @@ function YoutubeAudioPlayer({ videoId }: { videoId: string }) {
         className="flex items-center gap-2 rounded-full bg-rose-500 px-4 py-2 text-sm font-medium text-white shadow transition-colors hover:bg-rose-600"
       >
         {playing ? "⏸ Pausar canción" : "▶ Reproducir canción"}
+      </button>
+      <button
+        type="button"
+        onClick={skipForward}
+        aria-label={`Adelantar ${SKIP_SECONDS} segundos`}
+        title={`Adelantar ${SKIP_SECONDS}s`}
+        className="flex items-center justify-center rounded-full bg-rose-100 p-2.5 text-rose-600 shadow transition-colors hover:bg-rose-200 dark:bg-rose-900/40 dark:text-rose-200 dark:hover:bg-rose-900/70"
+      >
+        ⏩
       </button>
       {/* Audio sin video: autoplay=1 arranca la canción al abrir la cajita
           (el clic que la abrió cuenta como el gesto del usuario). El iframe
