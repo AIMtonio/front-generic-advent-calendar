@@ -6,7 +6,7 @@ import { getCalendarPayload } from "@/lib/calendar";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center bg-gradient-to-b from-rose-50 via-white to-rose-50 px-4 py-10 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 sm:py-16">
+    <div className="relative flex min-h-screen flex-col items-center bg-gradient-to-b from-sky-100 via-blue-50 to-sky-100 px-4 py-10 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 sm:py-16">
       <FloatingHearts />
 
       <main className="relative z-10 flex w-full max-w-3xl flex-col items-center gap-8">

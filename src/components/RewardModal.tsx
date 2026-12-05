@@ -23,7 +23,7 @@ export default function RewardModal({
         onClick={onClose}
       >
         <motion.div
-          className="relative w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-zinc-900"
+          className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-zinc-900 sm:max-w-xl"
           initial={{ scale: 0.7, opacity: 0, rotate: -4 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           exit={{ scale: 0.8, opacity: 0 }}
